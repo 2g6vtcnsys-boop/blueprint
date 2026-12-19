@@ -33,7 +33,18 @@ window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clien
 /* ---- Three.js blueprint high street (hero background) — walk down the street ---- */
 function initScene(){
   if (reduce || innerWidth < 900) return;
-  if (!window.THREE){ if (!initScene.tries) initScene.tries = 0; if (initScene.tries++ > 40) return; setTimeout(initScene, 50); return; }
+  // Three.js is no longer a <script> tag on every page: phones and reduced-motion
+  // visitors never run the scene, so they shouldn't download 118 KB for it.
+  // It is fetched here, only once we know the scene will actually be drawn.
+  if (!window.THREE){
+    if (initScene.loading) return;
+    initScene.loading = true;
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    s.onload = initScene;   // a failed load just leaves the static background
+    document.head.appendChild(s);
+    return;
+  }
   const canvas = document.getElementById('scene');
   if (!canvas) return;
   let renderer;

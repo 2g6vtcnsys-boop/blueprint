@@ -230,6 +230,25 @@ body.night .dim-readout{color:#9CC4FF}
 .contact .eyebrow{color:#8FBEEF}.contact h2{font-size:clamp(36px,5.6vw,76px);max-width:14ch;margin:14px auto 0}
 .contact a.mail{display:inline-block;margin-top:32px;font-family:'Fraunces';font-size:26px;color:#EAF1FB;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:5px}
 .contact a.mail:hover{color:#9CC4FF;border-color:#9CC4FF}
+/* Home free-sketch form. Sits on the dark .deep ground, so every colour is one
+   night mode already uses (--pale-2, #9CC4FF, #A6BDDC) and nothing new enters
+   the palette. The pricing form's light-ground label/status colours would
+   fail here, hence the overrides. */
+.sketch-lead{max-width:52ch;margin:22px auto 0;font-size:18px;line-height:1.6;color:#A6BDDC}
+.sketch-form{max-width:520px;margin:36px auto 0;text-align:left}
+.contact form label{color:#A6BDDC}
+.contact form label .opt{text-transform:none;letter-spacing:0;font-family:'Inter',sans-serif;font-size:12px;color:#A6BDDC}
+.contact form input{border-color:#2a5a96}
+.contact form input:focus{outline-color:#9CC4FF}
+.sketch-form .submit-btn{width:100%;justify-content:center;text-align:center;margin-top:6px;background:var(--pale-2);color:var(--deep)}
+.sketch-form .submit-btn:hover{background:#fff}
+.sketch-form .submit-btn:disabled{opacity:.7;cursor:progress}
+.contact .form-status{margin:20px auto 0;text-align:center}
+.contact .form-status.ok{color:var(--pale-2)}
+.contact .form-status.err{color:#FFB4A3}
+.sketch-alt{margin-top:34px;font-size:14px;color:#A6BDDC}
+.sketch-alt a.mail{margin-top:0;font-size:20px;margin-left:6px;overflow-wrap:anywhere}
+@media(max-width:560px){.sketch-alt a.mail{display:block;margin:8px 0 0;font-size:15px}}
 
 /* #4E709E, not #7f9bc0: the old value measured 2.54:1 on --paper and failed AA
    on every page — and this is the footer that carries the contact address and

@@ -222,11 +222,14 @@ if (!reduce && window.Lenis){
    confirmation styling. The rule this replaces an earlier version for:
    only ever claim success on a real 2xx. The previous handler showed
    "inquiry received" unconditionally, which meant a prospect could be
-   told they'd reached us when nothing had been sent anywhere. ---- */
-(function initContactForm(){
-  const form = document.getElementById('contactForm');
-  if (!form) return;
-  const status = document.getElementById('formStatus');
+   told they'd reached us when nothing had been sent anywhere.
+   Two forms share this handler: the pricing-page inquiry (#contactForm) and
+   the homepage free-sketch request (#sketchForm). Each names its status line
+   and success message in data-status / data-ok; the pricing form predates
+   that and keeps its old ids as the fallback. ---- */
+document.querySelectorAll('#contactForm, #sketchForm').forEach(function initContactForm(form){
+  const status = document.getElementById(form.dataset.status || 'formStatus');
+  const okMsg = form.dataset.ok || "Thanks — inquiry received. I'll get back to you within a day or two.";
   const btn = form.querySelector('button[type="submit"]');
   const btnLabel = btn ? btn.textContent : '';
 
@@ -250,7 +253,7 @@ if (!reduce && window.Lenis){
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.style.display = 'none';
-      say("Thanks — inquiry received. I'll get back to you within a day or two.", 'ok');
+      say(okMsg, 'ok');
     } catch (err) {
       // Leave the form filled in so nothing they typed is lost, and point at
       // a route that doesn't depend on this request working.
@@ -259,7 +262,7 @@ if (!reduce && window.Lenis){
       say("That didn't send. Please email douglas@blueprintwebsitedesign.co.uk instead, or try again in a moment.", 'err');
     }
   });
-})();
+});
 
 /* ---- hero heading: assemble from scattered, rotating character fragments ---- */
 (function initScatterHeading(){

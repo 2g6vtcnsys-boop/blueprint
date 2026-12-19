@@ -131,7 +131,7 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
     <span class="tick reveal" data-float>WEB STUDIO · RICHMOND &amp; TWICKENHAM · SCALE 1:1</span>
     <h1 class="hero-h" data-scatter>Good sites deserve <span class="emph">careful hands.</span></h1>
     <p class="lead reveal">I design and build fast, modern websites for the cafés, trades and studios of Richmond, Twickenham and Teddington — drawn to scale, then built for real, by the person who answers your emails.</p>
-    <div class="ctas reveal"><a href="#contact" class="btn btn-primary mag">Start a project →</a><span class="reply">Replies within a day</span></div>
+    <div class="ctas reveal"><a href="#contact" class="btn btn-primary mag">Get a free homepage sketch →</a><span class="reply">Replies within a day</span></div>
   </div>
 </header>
 
@@ -194,7 +194,31 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
     <div class="wrap"><div class="mark reveal">B.</div><h2 class="reveal">One person, <span class="emph">one project</span> at a time.</h2><p class="reveal">Blueprint is a one-person studio, which means the person who designs your site is the same person who answers your emails.</p><p class="reveal">I'm based in Richmond, and I work with one or two businesses at a time across Twickenham, Teddington, St Margarets and the surrounding villages — so nothing gets rushed and nothing gets handed off. <a href="areas.html">Where I work →</a></p></div>
   </section>
   <section class="contact" id="contact">
-    <div class="wrap"><div class="eyebrow reveal">Get in touch</div><h2 class="reveal">Let's build <span class="emph">something</span>.</h2><a href="mailto:douglas@blueprintwebsitedesign.co.uk" class="mail reveal">douglas@blueprintwebsitedesign.co.uk</a></div>
+    <div class="wrap">
+      <div class="eyebrow reveal">Get in touch</div>
+      <h2 class="reveal">I'll sketch your new homepage, free.</h2>
+      <p class="sketch-lead reveal">Tell me the business and where it lives online now. I'll draw a first version of your homepage and email it to you. It costs nothing, and you don't have to go any further with it.</p>
+      <form id="sketchForm" class="sketch-form reveal" action="https://formspree.io/f/mykrazwn" method="POST" data-status="sketchStatus" data-ok="Thanks, that's arrived. I'll be in touch by email within a day.">
+        <input type="hidden" name="_subject" value="Free homepage sketch request from blueprintwebsitedesign.co.uk">
+        <input type="hidden" name="form" value="home-sketch">
+        <input type="text" name="_gotcha" class="gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div>
+          <label for="sk-business">Business name</label>
+          <input type="text" id="sk-business" name="business" autocomplete="organization" required>
+        </div>
+        <div>
+          <label for="sk-site">Current website <span class="opt">(leave blank if you don't have one)</span></label>
+          <input type="text" id="sk-site" name="website" inputmode="url" autocomplete="url" placeholder="e.g. yourbusiness.co.uk">
+        </div>
+        <div>
+          <label for="sk-email">Your email</label>
+          <input type="email" id="sk-email" name="email" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn mag">Send it over</button>
+      </form>
+      <p class="form-status mono" id="sketchStatus" role="status" aria-live="polite"></p>
+      <p class="sketch-alt reveal">Or email <a href="mailto:douglas@blueprintwebsitedesign.co.uk" class="mail">douglas@blueprintwebsitedesign.co.uk</a></p>
+    </div>
   </section>
   <footer><div class="wrap"><span>Blueprint. — websites for local businesses</span><span>douglas@blueprintwebsitedesign.co.uk · <a href="areas.html">Areas</a> · <a href="privacy.html">Privacy</a> · © 2026</span></div></footer>
 </div>

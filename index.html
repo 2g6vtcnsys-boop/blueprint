@@ -40,7 +40,7 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
   "email": "douglas@blueprintwebsitedesign.co.uk",
   "image": "https://blueprintwebsitedesign.co.uk/Logos/og-share.jpg",
   "logo": "https://blueprintwebsitedesign.co.uk/Logos/blueprint-mark.svg",
-  "founder": { "@type": "Person", "name": "Douglas Bridge" },
+  "founder": { "@type": "Person", "@id": "https://blueprintwebsitedesign.co.uk/about.html#douglas", "name": "Douglas Bridge", "url": "https://blueprintwebsitedesign.co.uk/about.html" },
   "knowsLanguage": "en-GB",
   "serviceType": "Website design and development",
   "priceRange": "\u00a3300\u2013\u00a31000+",
@@ -75,6 +75,20 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://blueprintwebsitedesign.co.uk/#website",
+  "url": "https://blueprintwebsitedesign.co.uk/",
+  "name": "Blueprint",
+  "alternateName": "Blueprint Website Design",
+  "inLanguage": "en-GB",
+  "publisher": {
+    "@id": "https://blueprintwebsitedesign.co.uk/#blueprint"
+  }
+}
+</script>
 <link rel="icon" href="Logos/blueprint-mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="Logos/apple-touch-icon.png">
 <meta name="theme-color" content="#12356E">
@@ -101,25 +115,25 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
 
 <nav class="nav">
   <div class="wrap">
-    <a href="index.html" class="brand">
+    <a href="/" class="brand">
       <img src="Logos/blueprint-mark.svg" alt="" class="brand-icon">
       <svg class="brand-word brand-word-light" viewBox="1.2 11.7 208 56.7" role="img" aria-label="Blueprint"><text x="4" y="40" dominant-baseline="central" font-family="Century Gothic, 'URW Gothic', Questrial, sans-serif" font-weight="500" font-size="44" letter-spacing="-0.3"><tspan fill="#1f4e9c">Blueprint</tspan><tspan fill="#12356e">.</tspan></text></svg>
       <svg class="brand-word brand-word-dark" viewBox="1.2 11.7 208 56.7" role="img" aria-label="Blueprint"><text x="4" y="40" dominant-baseline="central" font-family="Century Gothic, 'URW Gothic', Questrial, sans-serif" font-weight="500" font-size="44" letter-spacing="-0.3"><tspan fill="#ffffff">Blueprint</tspan><tspan fill="#8fb4ee">.</tspan></text></svg>
     </a>
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="/" class="active">Home</a></li>
       <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="pricing.html">Inquiries and pricing</a></li>
-      <li><a href="about.html">About us</a></li>
+      <li><a href="pricing.html">Prices</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
     <a href="#contact" class="nav-cta mag">GET IN TOUCH</a>
     <details class="nav-menu">
       <summary class="nav-burger" aria-label="Menu"><i></i><i></i><i></i></summary>
       <ul class="nav-panel">
-        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="/" class="active">Home</a></li>
         <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="pricing.html">Inquiries and pricing</a></li>
-        <li><a href="about.html">About us</a></li>
+        <li><a href="pricing.html">Prices</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="areas.html">Areas</a></li>
       </ul>
     </details>
@@ -128,8 +142,9 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
 
 <header class="hero">
   <div class="wrap">
-    <span class="tick reveal" data-float>WEB STUDIO · RICHMOND &amp; TWICKENHAM · SCALE 1:1</span>
-    <h1 class="hero-h" data-scatter>Good sites deserve <span class="emph">careful hands.</span></h1>
+    <!-- The small mono line is part of the H1 so the heading carries the search
+         phrase; it looks exactly as it did as a separate span. -->
+    <h1 class="hero-title"><span class="tick reveal" data-float>Website design in Richmond &amp; Twickenham</span> <span class="hero-h" data-scatter>Good sites deserve <span class="emph">careful hands.</span></span></h1>
     <p class="lead reveal">I design and build fast, modern websites for the cafés, trades and studios of Richmond, Twickenham and Teddington — drawn to scale, then built for real, by the person who answers your emails.</p>
     <div class="ctas reveal"><a href="#contact" class="btn btn-primary mag">Get a free homepage sketch →</a><span class="reply">Replies within a day</span></div>
   </div>
@@ -187,7 +202,7 @@ window.__revealGuard=setTimeout(function(){d.classList.remove('js');},3000);})()
           <div class="plate p3"><div class="pl-b">B</div><span class="pl-tag">03 · LAUNCH</span></div>
         </div>
       </div>
-      <div class="iso-cap"><div class="reveal"><div class="n">01</div><h4>Consultation</h4><p>A short conversation about your business, your customers, and what the site needs to do.</p></div><div class="reveal"><div class="n">02</div><h4>Design</h4><p>Type, colour and motion applied with your input.</p></div><div class="reveal"><div class="n">03</div><h4>Launch</h4><p>Live on your domain, with a simple handover so you're in control from day one.</p></div></div>
+      <div class="iso-cap"><div class="reveal"><div class="n">01</div><h3>Consultation</h3><p>A short conversation about your business, your customers, and what the site needs to do.</p></div><div class="reveal"><div class="n">02</div><h3>Design</h3><p>Type, colour and motion applied with your input.</p></div><div class="reveal"><div class="n">03</div><h3>Launch</h3><p>Live on your domain, with a simple handover so you're in control from day one.</p></div></div>
     </div>
   </section>
   <section class="about" id="about">

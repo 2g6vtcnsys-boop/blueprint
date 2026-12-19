@@ -121,7 +121,9 @@ body.night .nav-panel a:hover,body.night .nav-panel a.active{background:rgba(207
 /* ---- hero ---- */
 .hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 40px;position:relative}
 .hero .tick{font-family:'IBM Plex Mono';font-size:11px;letter-spacing:.14em;color:var(--blue);border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:100px;padding:6px 14px;display:inline-block;margin-bottom:24px}
-h1.hero-h{font-size:clamp(46px,7.2vw,100px);max-width:15ch}
+.hero-title{margin:0}
+.hero-title .tick{display:block;width:fit-content;font-weight:400;line-height:1.5;text-transform:uppercase}
+.hero-h{display:block;font-size:clamp(46px,7.2vw,100px);max-width:15ch}
 .hero-h .word{display:inline-block;white-space:nowrap}
 .hero-h .char{display:inline-block;will-change:transform}
 .hero-h .char.em{font-family:'Fraunces';font-style:italic;font-weight:400;color:var(--blue)}
@@ -219,7 +221,7 @@ body.night .dim-readout{color:#9CC4FF}
 .iso-cap{display:flex;justify-content:center;gap:40px;margin-top:56px;flex-wrap:wrap}
 .iso-cap div{max-width:24ch;text-align:left}
 .iso-cap .n{font-family:'IBM Plex Mono';color:#6FA8FF;font-size:13px}
-.iso-cap h4{font-size:19px;margin:6px 0 4px}.iso-cap p{font-size:14px}
+.iso-cap h3{font-size:19px;margin:6px 0 4px}.iso-cap p{font-size:14px}
 
 .about{padding:40px 0 120px;text-align:center}
 .about .mark{font-family:'Fraunces';font-size:60px;color:#6FA8FF}
@@ -441,7 +443,7 @@ form>div{margin-bottom:18px}
 .principle-grid{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:50px}
 .principle{max-width:26ch}
 .principle .n{font-family:'IBM Plex Mono';color:var(--blue);font-size:13px}
-.principle h4{font-size:19px;margin:8px 0 6px}
+.principle h3{font-size:19px;margin:8px 0 6px}
 .principle p{font-size:14px;color:var(--ink-soft)}
 
 /* ---- page closing CTA ---- */

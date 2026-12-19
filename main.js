@@ -496,8 +496,22 @@ if (reduce){
   }
 
   /* ---- background dim during the build sequence + showcase ---- */
-  if (document.querySelector('.build')) ScrollTrigger.create({ trigger: '.build', start: 'top 75%', end: 'bottom 15%', onToggle: s => document.body.classList.toggle('dim', s.isActive) });
-  if (document.querySelector('.hwork')) ScrollTrigger.create({ trigger: '.hwork', start: 'top 85%', end: 'bottom 15%', onToggle: s => document.body.classList.toggle('dim', s.isActive) });
+  /* The build and showcase ranges overlap: the showcase switches dim on while
+     the build's range is still ending, and the build then switched it off again,
+     so the 3D street ran at full strength behind the concept cards (its shop
+     labels read straight through their text). Dim now stays on while either
+     range is active. */
+  const dimmers = new Set();
+  const setDim = (key, on) => { on ? dimmers.add(key) : dimmers.delete(key); document.body.classList.toggle('dim', dimmers.size > 0); };
+  if (document.querySelector('.build')) ScrollTrigger.create({ trigger: '.build', start: 'top 75%', end: 'bottom 15%', onToggle: s => setDim('build', s.isActive) });
+  /* The showcase pins itself, so its own box doesn't include the pinned scroll
+     distance and the range ended mid-showcase. Measure the pin's spacer when
+     there is one (there isn't when the track fits and no pin was made). */
+  const hworkEl = document.querySelector('.hwork');
+  if (hworkEl){
+    const hworkBox = hworkEl.parentElement.classList.contains('pin-spacer') ? hworkEl.parentElement : hworkEl;
+    ScrollTrigger.create({ trigger: hworkBox, start: 'top 85%', end: 'bottom 15%', onToggle: s => setDim('hwork', s.isActive) });
+  }
 
   /* ---- light → deep blueprint "night" mode crossfade ---- */
   if (document.querySelector('.deep')){

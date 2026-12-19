@@ -196,9 +196,15 @@ body.night .dim-readout{color:#9CC4FF}
 
 /* ---- horizontal showcase ---- */
 .hwork{height:100vh;overflow:hidden;position:relative}
-.hwork .lead-col{position:absolute;top:15vh;left:40px;z-index:3;max-width:30ch}
+.hwork{--hpad:clamp(40px,34vw,520px)}
+.hwork .lead-col{position:absolute;top:15vh;left:40px;z-index:3;max-width:min(30ch,calc(var(--hpad) - 80px))}
+/* The pinned track slides cards left underneath the fixed heading, and at
+   ~1024px they ran straight through it. The clip fades each card out as it
+   reaches the heading's column instead, like a sheet sliding under another.
+   At rest the first card starts at --hpad, so nothing is faded until it moves. */
+.htrack-clip{height:100%;-webkit-mask-image:linear-gradient(to right,transparent calc(var(--hpad) - 90px),#000 var(--hpad));mask-image:linear-gradient(to right,transparent calc(var(--hpad) - 90px),#000 var(--hpad))}
 .hwork .lead-col h2{font-size:clamp(28px,3.6vw,48px)}.hwork .lead-col p{color:var(--ink-soft);margin-top:12px}
-.htrack{display:flex;height:100%;align-items:center;gap:36px;padding:0 40px 0 clamp(40px,34vw,520px);will-change:transform}
+.htrack{display:flex;height:100%;align-items:center;gap:36px;padding:0 40px 0 var(--hpad);will-change:transform}
 .panel{flex:0 0 min(400px,78vw)}
 .panel .shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:4/3.2;position:relative;box-shadow:0 40px 80px -44px rgba(15,46,87,.45);background:var(--pale)}
 .panel .shot .frame{position:absolute;inset:0;z-index:2}.panel .shot .frame line{stroke:rgba(255,255,255,.6);stroke-width:1}
@@ -207,6 +213,10 @@ body.night .dim-readout{color:#9CC4FF}
 .panel .shot span{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:34px 16px 13px;font-family:'Fraunces';font-style:italic;color:#fff;font-size:18px;background:linear-gradient(to top,rgba(9,28,54,.82),rgba(9,28,54,.5) 46%,transparent)}
 .panel .kicker{font-family:'IBM Plex Mono';color:var(--blue-dk);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:20px}
 .panel h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 8px}.panel p{color:var(--ink-soft);font-size:15px}
+/* Readability safeguard for the motion behind: the 3D street's shop labels can
+   still cross the card copy even dimmed, so the copy carries a soft halo in the
+   page's own paper colour. It's invisible except where a line passes under. */
+.panel .kicker,.panel h3,.panel p,.panel .pf-open{text-shadow:0 0 3px var(--paper),0 0 8px var(--paper),0 0 16px var(--paper)}
 
 /* ---- deep "night" section ---- */
 .deep{position:relative;z-index:2;color:#EAF1FB}
@@ -314,6 +324,7 @@ body.night footer a:hover{color:#9CC4FF}
   .hwork{height:auto;overflow:visible;padding:40px 0}
   .hwork .lead-col{position:static;max-width:none;padding:0 40px;margin-bottom:30px}
   .htrack{flex-direction:column;gap:40px;padding:0 40px;transform:none!important}
+  .htrack-clip{height:auto;-webkit-mask-image:none;mask-image:none}
   .panel{flex:none;width:100%}
 }
 
